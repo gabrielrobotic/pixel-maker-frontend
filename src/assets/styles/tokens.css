@@ -1,0 +1,112 @@
+/*
+ * Design tokens do Pixel Maker.
+ *
+ * Regra de uso (60/30/10):
+ * - 60% neutros: --color-bg e --color-surface dominam a tela;
+ * - 30% apoio: bordas, texto secundário e superfícies elevadas;
+ * - 10% destaque: --color-accent, só para ação principal e estado ativo.
+ *
+ * Componentes consomem estes tokens; cores soltas no código são proibidas.
+ * O tema escuro é o padrão do editor; o claro entra via prefers-color-scheme.
+ */
+:root {
+  /* Cores — tema escuro (padrão) */
+  --color-bg: #111318;
+  --color-surface: #1a1d24;
+  --color-surface-elevated: #232730;
+  --color-surface-hover: #2b303c;
+  --color-border: #313745;
+  --color-border-strong: #454e61;
+  --color-text: #f2f4f8;
+  --color-text-muted: #a7b0c0;
+  --color-text-faint: #778195;
+  --color-accent: #8b5cf6;
+  --color-accent-hover: #7c4dff;
+  --color-accent-soft: rgb(139 92 246 / 16%);
+  --color-on-accent: #ffffff;
+  --color-danger: #f87171;
+  --color-danger-soft: rgb(248 113 113 / 14%);
+  --color-success: #34d399;
+  --color-focus-ring: rgb(139 92 246 / 55%);
+
+  /* Área de desenho: xadrez que indica transparência */
+  --color-checker-a: #262b35;
+  --color-checker-b: #1d212a;
+
+  /* Tipografia */
+  --font-family:
+    Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+
+  /* Espaçamento — escala de 4px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Forma e elevação */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 35%);
+
+  /* Controles e layout */
+  --control-height-sm: 2rem;
+  --control-height-md: 2.5rem;
+  --header-height: 3.5rem;
+  --sidebar-width: 15rem;
+  --panel-width: 16rem;
+
+  /* Movimento */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+
+  /* Camadas */
+  --z-header: 10;
+  --z-dropdown: 20;
+  --z-modal: 30;
+  --z-toast: 40;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #f4f5f7;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #ffffff;
+    --color-surface-hover: #eceef2;
+    --color-border: #dde1e8;
+    --color-border-strong: #c3cad6;
+    --color-text: #171a21;
+    --color-text-muted: #556074;
+    --color-text-faint: #8590a3;
+    --color-accent: #7c3aed;
+    --color-accent-hover: #6d28d9;
+    --color-accent-soft: rgb(124 58 237 / 10%);
+    --color-danger: #dc2626;
+    --color-danger-soft: rgb(220 38 38 / 8%);
+    --color-success: #059669;
+    --color-focus-ring: rgb(124 58 237 / 45%);
+    --color-checker-a: #ffffff;
+    --color-checker-b: #e5e8ee;
+    --shadow-sm: 0 1px 2px rgb(15 23 42 / 8%);
+    --shadow-md: 0 8px 24px rgb(15 23 42 / 12%);
+  }
+}

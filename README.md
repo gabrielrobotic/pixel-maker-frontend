@@ -22,6 +22,30 @@ O **Pixel Maker** é o frontend de um editor de pixel art pensado para ser simpl
 - [Vitest](https://vitest.dev/) para testes unitários
 - ESLint + Prettier para qualidade e formatação do código
 
+## 🗂️ Estrutura do projeto
+
+```text
+src/
+├── assets/styles/     # design tokens, reset e estilos globais
+├── components/
+│   ├── base/          # componentes genéricos (botões, painéis, campos)
+│   └── layout/        # casca da aplicação (cabeçalho, shell)
+├── router/            # rotas do Vue Router
+└── views/             # telas ligadas às rotas
+```
+
+Convenções:
+
+- **Design tokens primeiro:** cores, espaçamento, tipografia e raios vivem em
+  `src/assets/styles/tokens.css` (tema escuro padrão, claro via
+  `prefers-color-scheme`, regra 60/30/10). Componentes consomem tokens, sem
+  cores soltas no código.
+- **Base ≠ domínio:** `components/base` não conhece pixel art; componentes do
+  editor nascerão em `components/editor` quando a grade chegar.
+- **Pastas nascem com o primeiro arquivo:** `stores/` (Pinia), `composables/`,
+  `types/` e `utils/` serão criadas quando tiverem conteúdo real, em vez de
+  pastas vazias no Git.
+
 ## 🚀 Como rodar
 
 Requer Node.js `^22.18.0` ou `>=24.12.0`.
